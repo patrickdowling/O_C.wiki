@@ -160,7 +160,7 @@ The output accuracy should be excellent, however some more work may be necessary
 |---|---|
 |Left encoder (turn)| Select channel, or scale in edit mode|
 |Left encoder (press)| Toggle between channel select and scale edit|
-|Left encoder (long)|Set selected scale to all channels|
+|Left encoder (long)|Set selected scale and current root to all channels|
 |Right encoder (turn)| Change parameter value|
 |Right encoder (press)| Select next parameter|
 |Up|Octave +1 for current channel|
@@ -172,7 +172,9 @@ The output accuracy should be excellent, however some more work may be necessary
 |`scale`|Current scale|
 |`root`|Root note for scale|
 |`update`|`cont` samples and quantizes the input CV continuously, `trig` only when a trigger is received|
+|`transpose`|Offset output note in scale (after quantization)|
 |`octave`|Shift output|
+|`source`|Select CV input used; if not current channel, CV is added to transpose|
 |`fine`|Fine tune the DAC output value|
 
 # Thanks...
