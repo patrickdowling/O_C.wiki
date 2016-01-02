@@ -1,11 +1,11 @@
 # Ornament & Crime: Extended Firmware
-*preliminary B1 infos*
+*preliminary infos for [preview1 branch](https://github.com/patrickdowling/O_C/tree/preview1)*
 
 Extends the O&C firmware with some alternate modes:
 - [ASR](#ASR) is the original firmware
 - [Harrington 1200](#harrington-1200) Basic neo-Riemannian tonnetz transformations, triggered by the digital inputs
 - [Automatonnetz](#automatonnetz) Combines tonnetz transforms with a "vector" sequencer
-- [VierfStSpQuaMo](#VierfStSpQuaMo) Minimal quad quantizer
+- [VierfStSpQuaMo](#VierfStSpQuaMo) Quad quantizer
 
 For hardware and other info, start [here](https://github.com/mxmxmx/O_C/wiki/hardware-basics) 
 
@@ -143,7 +143,10 @@ B, C, D | Triad after transformation
 
 ## VierfStSpQuaMo
 
-Four channels using the same quantization as the original ASR; this was initially more of a test of the app "framework" so may or may not actually be useful. The four CV inputs are sampled when a trigger is received and the quantized voltage output.
+Initially, this was more of a test of the app "framework" using the same quantization as the original ASR firmware, but on four channels. It has now been extended to integrate the quantizer from Mutable Instruments [Braids](https://github.com/pichenettes/eurorack/blob/master/braids/quantizer.h) which allows for more flexible scales (48 are included).
+
+The output accuracy should be excellent, however some more work may be necessary to calibrate the input side to get better accuracy. The input side uses the Teensy internal ADCs.
+
 
 |Channel|IO
 |---|---|
@@ -167,9 +170,9 @@ Four channels using the same quantization as the original ASR; this was initiall
 |Setting | Meaning |
 |---|---|
 |`scale`|Current scale|
+|`root`|Root note for scale|
+|`update`|`cont` samples and quantizes the input CV continuously, `trig` only when a trigger is received|
 |`octave`|Shift output|
-|`att/mult`|Scale input CV (same as original)|
-|`#/scale`|Number of notes used in scale (same as original)|
 |`fine`|Fine tune the DAC output value|
 
 # Thanks...
@@ -177,16 +180,19 @@ Four channels using the same quantization as the original ASR; this was initiall
 - Tim Churches (aka bennelong.bicyclist) suggested the Tonnetz stuff in the first place and naming the Harrington 1200.
 - Automatonnetz sequencer heavily inspired by fcd72: https://dmachinery.wordpress.com/2013/01/05/the-vector-sequencer/
 - Stephen from Noise Engineering for helpful notes and info
+- Olivier Gillet for the quantizer code in Braids
 
 ## B1 Known Issues/work-in-progress
 - Note names and input/output voltage may not match in Harrington 1200/Automatonnetz modes
 - Root quantization and output not verified yet
-- No chromatic scale in quantizer mode (see [roadmap](#roadmap))
+- ~~No chromatic scale in quantizer mode (see [roadmap](#roadmap))~~
 
 # Roadmap
 - More flexible quantizer implementation in 4x mode
- - SCALA-style scale definitions
+ - ~~SCALA-style scale definitions~~ => using Braids' quantizer
+ - Check hysteresis/ADC jitter since I've been able to find settings where it's "stuck" between two steps in cont mode
  - bit-mask or other way to choose which notes in scale are active
+ - (meaningful) linking of channels and/or offsets?
 - Extend tonnetz to support other chord modes (augmented, diminished) and maybe more transforms?
 - CV control of dx/dy and other parameters
 - Note grid sequencer (TBD)
