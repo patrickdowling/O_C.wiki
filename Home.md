@@ -184,6 +184,9 @@ The output accuracy should be excellent, however some more work may be necessary
 
 Quick port of Mutable Instruments [Frames' LFO mode](https://github.com/pichenettes/eurorack/tree/master/frames). Since the background ISR runs at 10KHz instead of 32KHz (128/4) on Frames, the behaviour may not be quite as expected, it was more of a proof-of-concept than a useful feature. For a description of what it might approximately do (assuming I didn't bungle it too much), see the [Frames Manual](http://mutable-instruments.net/modules/frames/manual)...
 
+- Outputs are just raw uint16_t values, these should probably be scaled
+- No input CVs or triggers used
+
 |IO|Function|
 |---|---|
 |A, B, C, D | LFO channels
