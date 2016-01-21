@@ -1,4 +1,4 @@
-# Extended Firmware Implementation Notes
+## Extended Firmware Implementation Notes
 
 - There's a minimal "app" infrastructure that provides hooks to common events (see APPS.ino)
 - Some things still have to be done manually and it's by no means comprehensive
