@@ -10,7 +10,7 @@ Extends the O&C firmware with some alternate modes:
 
 For hardware and other info, start [here](https://github.com/mxmxmx/O_C/wiki/hardware-basics) 
 
-For some implementation notes, see [here](Implementation-Notes.md).
+For some implementation notes, see [here](Implementation-Notes).
 
 ### Startup
 At startup, the module boots into the last saved mode, unless one of the encoders is held down:
