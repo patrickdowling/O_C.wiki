@@ -4,12 +4,18 @@
 - Some things still have to be done manually and it's by no means comprehensive
 
 ## ISR
-Instead of multiple timer ISRs, I implemented a CORE_isr running at 10kHz.
+Instead of multiple timer ISRs, I implemented a CORE_isr running at 16.666kHz (or 10kHz).
 - services the DAC (all four channels at once)
 - Updates the OLED (in 1/8 screen chunks)
-- Triggers ADC and encoder updates via flags
+- Scans the ADC (see below)
+- Triggers encoder updates via flags
 
-The ISR runs easily in the 100us provided (~10 - 50us), and it is possible to hook this ISR from an app (see the POLYLFO.ino).
+The ISR completes in the 60us provided (~10 - 50us), and it is possible to hook this ISR from an app (see the POLYLFO.ino).
+
+## ADC
+Using an [extended ADC wrapper](https://github.com/pedvide/ADC) which seems to be part of the standard libs, the ADC is scanned in the core ISR. The read for a channel is started in one pass, and the value read in the next, which starts the next read, etc. This means the raw scan rate is ISR rate / 4 since there are four 4 CV channels. Additionally, the values are smoothed internally to further remove some jitters, so the final rate is
+- ~.6kHz at 10kHz ISR/100us
+- ~1kHZ  at 16.6kHz ISR/60us (now the default)
 
 ## Graphics
 
@@ -19,5 +25,6 @@ The ISR runs easily in the 100us provided (~10 - 50us), and it is possible to ho
 - The OLED has vertical pixels which makes drawing fun
 - The `weegfx::Graphics` interface is a bit minimal, but it draws basically the same menus as before
 - Additional fonts are probably a good next step.
+- The 128 bytes of page data are transferred using DMA so the mcu is free for other fun
 
 The OLED commands are pretty-much hardcoded, but we really only need "init" and "here's a page of data" :)
