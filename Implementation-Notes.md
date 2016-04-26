@@ -4,7 +4,7 @@
 - Some things still have to be done manually and it's by no means comprehensive
 
 ## ISR
-Instead of multiple timer ISRs, I implemented a CORE_isr running at 16.666kHz (or 10kHz).
+Instead of multiple timer ISRs, I implemented a CORE_isr running at 16.666kHz
 - services the DAC (all four channels at once)
 - Updates the OLED (in 1/8 screen chunks)
 - Scans the ADC (see below)
@@ -14,7 +14,6 @@ The ISR completes in the 60us provided (~10 - 50us), and it is possible to hook 
 
 ## ADC
 Using an [extended ADC wrapper](https://github.com/pedvide/ADC) which seems to be part of the standard libs, the ADC is scanned in the core ISR. The read for a channel is started in one pass, and the value read in the next, which starts the next read, etc. This means the raw scan rate is ISR rate / 4 since there are four 4 CV channels. Additionally, the values are smoothed internally to further remove some jitters, so the final rate is
-- ~.6kHz at 10kHz ISR/100us
 - ~1kHZ  at 16.6kHz ISR/60us (now the default)
 
 ## Graphics
