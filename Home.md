@@ -1,13 +1,16 @@
 # Ornament & Crime: Extended Firmware
-*preliminary infos for [preview1 branch](https://github.com/patrickdowling/O_C/tree/preview1)*
+*preliminary infos for [WIP_gfxisr](https://github.com/patrickdowling/O_C/tree/WIP_gfxisr)*
 
 Extends the O&C firmware with some alternate modes:
 - [ASR](#ASR) is the original firmware
 - [Harrington 1200](#harrington-1200) Basic neo-Riemannian tonnetz transformations, triggered by the digital inputs
 - [Automatonnetz](#automatonnetz) Combines tonnetz transforms with a "vector" sequencer
 - [VierfStSpQuaMo](#VierfStSpQuaMo) Quad quantizer
+- [frames::poly_lfo] (#PolyLfo) Wavetable quadrature LFO
 
 For hardware and other info, start [here](https://github.com/mxmxmx/O_C/wiki/hardware-basics) 
+
+For some implementation notes, see [here](Implementation-Notes).
 
 ### Startup
 At startup, the module boots into the last saved mode, unless one of the encoders is held down:
@@ -177,12 +180,32 @@ The output accuracy should be excellent, however some more work may be necessary
 |`source`|Select CV input used; if not current channel, CV is added to transpose|
 |`fine`|Fine tune the DAC output value|
 
+## PolyLfo
+
+Quick port of Mutable Instruments [Frames' LFO mode](https://github.com/pichenettes/eurorack/tree/master/frames). Since the background ISR runs at 10KHz instead of 32KHz (128/4) on Frames, the behaviour may not be quite as expected, it was more of a proof-of-concept than a useful feature. For a description of what it might approximately do (assuming I didn't bungle it too much), see the [Frames Manual](http://mutable-instruments.net/modules/frames/manual)...
+
+- Outputs are just raw uint16_t values, these should probably be scaled
+- No input CVs or triggers used
+
+|IO|Function|
+|---|---|
+|A, B, C, D | LFO channels
+
+### Settings
+Setting | Meaning |
+| --- | --- |
+|`FREQ` | Frequency, range is 0-255 |
+|`SHAPE`| controls the waveform|
+|`SHAPE SPREAD`|difference in wavetable position between each channel|
+|`SPREAD`|phase or frequency offset between each channel|
+|`COUPLING`|phase-modulation “bleed” between each channel|
+
 # Thanks...
 - mxmxmx for creating the module :)
 - Tim Churches (aka bennelong.bicyclist) suggested the Tonnetz stuff in the first place and naming the Harrington 1200.
 - Automatonnetz sequencer heavily inspired by fcd72: https://dmachinery.wordpress.com/2013/01/05/the-vector-sequencer/
 - Stephen from Noise Engineering for helpful notes and info
-- Olivier Gillet for the quantizer code in Braids
+- Olivier Gillet for the quantizer code in Braids and the Frames PolyLfo
 
 ## B1 Known Issues/work-in-progress
 - Note names and input/output voltage may not match in Harrington 1200/Automatonnetz modes
